@@ -69,7 +69,7 @@ const AdminProjects = () => {
                 <div className="w-12 h-12 bg-slate-900 rounded-2xl border border-slate-700 flex items-center justify-center text-primary">
                    <Layers size={24} />
                 </div>
-                <Link to={`/projects/${p._id}`} className="p-2 bg-slate-900 border border-slate-700 rounded-xl text-slate-500 hover:text-white transition-all">
+                <Link to={`/project/${p._id}`} className="p-2 bg-slate-900 border border-slate-700 rounded-xl text-slate-500 hover:text-white transition-all">
                    <ExternalLink size={18} />
                 </Link>
              </div>

@@ -170,7 +170,7 @@ const Dashboard = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {recentProjects.map(project => (
-              <Link key={project._id} to={`/projects/${project._id}`} className="bg-slate-800 border border-slate-700/50 p-6 rounded-[2rem] group hover:border-primary/40 transition-all shadow-md">
+              <Link key={project._id} to={`/project/${project._id}`} className="bg-slate-800 border border-slate-700/50 p-6 rounded-[2rem] group hover:border-primary/40 transition-all shadow-md">
                 <div className="flex justify-between items-start mb-6">
                   <div className="w-12 h-12 bg-slate-900 rounded-2xl flex items-center justify-center border border-slate-700 group-hover:border-primary/30 transition-all">
                     <Layers className="text-slate-500 group-hover:text-primary transition-all" size={24} />
