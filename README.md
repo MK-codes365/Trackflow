@@ -107,8 +107,98 @@ Small engineering teams often lose track of bugs, task ownership, and status tra
   <img src="./assets/architecture.svg" alt="TrackFlow Architecture Diagram" width="100%" />
 </p>
 
-<details>
-<summary><strong>📂 View Project Folder Structure</strong></summary>
+### Layered Architecture
+
+| Layer | Technology & Responsibility | Key Files |
+| --- | --- | --- |
+| **Presentation (Frontend)** | React 18 SPA, Vite 4, Tailwind CSS, route guards (`ProtectedRoute`, `PublicRoute`, `AdminRoute`), Kanban DnD | `frontend/src/App.jsx`, `pages/`, `components/` |
+| **API Client & Auth State** | Shared Axios instance (`withCredentials` + `Bearer` token interceptor, trailing-slash normalization) & `AuthContext` | `frontend/src/config/api.js`, `context/AuthContext.jsx` |
+| **Transport & Security** | Express 4, `helmet` (`cross-origin` resource policy), CORS allowlist, `express-mongo-sanitize`, `xss-clean`, `express-rate-limit` | `backend/server.js`, `middleware/errorMiddleware.js` |
+| **Auth & Validation Middleware** | JWT verification (cookie + Bearer header), deleted/blocked-user checks, `adminMiddleware` RBAC, Multer (`jpg`/`jpeg`/`png`, 5 MB) | `backend/middleware/authMiddleware.js`, `uploadMiddleware.js` |
+| **Business Logic (Controllers)** | Modular request handlers for auth, projects, tickets, comments, users, admin analytics, activity, search, and notifications | `backend/controllers/*.js`, `backend/routes/*.js` |
+| **Real-Time Layer** | Socket.io server rooms (`joinProject`, `joinUserRoom`) pushing live ticket, comment, and notification events | `backend/server.js`, `NotificationManager.jsx`, `NotificationBell.jsx` |
+| **Data Layer (Persistence)** | MongoDB Atlas (`db: trackflow`) via Mongoose 7 schemas with validation hooks (`bcryptjs` hashing, `resolvedAt` tracking) | `backend/config/db.js`, `backend/models/*.js` |
+
+### Request & Real-Time Flow
+
+```mermaid
+flowchart LR
+    U["User Browser (React + Vite on Vercel)"] -->|"HTTPS + Bearer JWT / Cookie"| API["Express API (Render)"]
+    API --> MW["Security & Auth Middleware\n(Helmet, CORS, Rate Limit, protect, RBAC)"]
+    MW --> CTRL["Controllers\n(Auth, Projects, Tickets, Comments, Admin)"]
+    CTRL --> DB[("MongoDB Atlas\n(Mongoose Models)")]
+    CTRL --> IO["Socket.io Server\n(Project & User Rooms)"]
+    IO -->|"Live Events (ticketUpdated, commentAdded, notification)"| U
+    CTRL -->|"Error"| ERR["Centralized Error Handler\n(404 CastError, fail-closed stack)"]
+```
+
+### Database Schema Relationships
+
+```mermaid
+erDiagram
+    USER ||--o{ PROJECT : owns
+    USER ||--o{ TICKET : reports_or_assigned
+    USER ||--o{ COMMENT : writes
+    USER ||--o{ ACTIVITY : triggers
+    USER ||--o{ NOTIFICATION : receives
+    PROJECT ||--o{ TICKET : contains
+    PROJECT ||--o{ ACTIVITY : logs
+    PROJECT ||--o{ NOTIFICATION : references
+    TICKET ||--o{ COMMENT : has
+
+    USER {
+        ObjectId _id
+        string name
+        string email
+        string password
+        string role "user | admin"
+        boolean isBlocked
+    }
+    PROJECT {
+        ObjectId _id
+        string name
+        string description
+        ObjectId owner
+        array members "user, role (member|manager)"
+        array pendingInvites "email, status"
+    }
+    TICKET {
+        ObjectId _id
+        string title
+        string description
+        string priority "Low|Medium|High|Critical"
+        string status "To Do|In Progress|Done"
+        ObjectId project
+        ObjectId reporter
+        ObjectId assignee
+        array attachments
+        date resolvedAt
+    }
+    COMMENT {
+        ObjectId _id
+        string text
+        ObjectId user
+        ObjectId ticketId
+    }
+    ACTIVITY {
+        ObjectId _id
+        ObjectId user
+        ObjectId project
+        string action
+        string message
+        object metadata
+    }
+    NOTIFICATION {
+        ObjectId _id
+        ObjectId user
+        ObjectId project
+        string type "project_invite|general"
+        string message
+        string status "unread|read"
+    }
+```
+
+### Project Folder Structure
 
 ```text
 Trackflow/
@@ -125,7 +215,7 @@ Trackflow/
 ├── frontend/
 │   ├── src/
 │   │   ├── components/          # KanbanBoard, Navbar, Sidebar, NotificationBell/Manager, SearchPalette, route guards
-│   │   ├── config/api.js        # Axios client (withCredentials + Bearer token interceptor)
+│   │   ├── config/api.js        # Shared Axios client (withCredentials + Bearer token + normalized URL)
 │   │   ├── context/AuthContext.jsx
 │   │   ├── pages/               # Home, Login, Register, Dashboard, Projects, ProjectDetails, TicketDetails, Admin, Docs
 │   │   └── App.jsx
@@ -136,10 +226,7 @@ Trackflow/
 └── README.md
 ```
 
-</details>
-
-<details>
-<summary><strong>🔌 View API Route Overview</strong></summary>
+### API Route Overview
 
 | Prefix | Auth | Purpose |
 | --- | --- | --- |
@@ -154,8 +241,6 @@ Trackflow/
 | `/api/activity` | Private | Global and per-project activity logs |
 | `/api/search` | Private | Global search across projects and tickets |
 | `/api/notifications` | Private | Fetch and mark notifications read |
-
-</details>
 
 <img src="./assets/divider.svg" width="100%" alt="" />
 
@@ -255,7 +340,7 @@ During development I used the **[CodeZero (`frigga.code0`)](https://marketplace.
 - **Handler assertions:** **11/11** Node `assert` smoke checks passed covering validation (`400`), unauthenticated (`401`), non-admin/missing-user (`403`), admin pass-through, and logout cookie clearing (`200`).
 - **Live MongoDB Atlas end-to-end API checks (8/8 passed, test docs cleaned up):**
   `GET /api/health` (`200`), `POST /api/auth/register` (`201`), `POST /api/auth/login` (`200`), `GET /api/auth/me` (`200`), `POST /api/projects` (`201`), `POST /api/projects/:id/tickets` (`201`), invalid ObjectId `GET /api/tickets/not-a-valid-id` (`404`), and non-admin `POST /api/tickets/bulk-update` (`403`).
-- **Frontend build & live browser QA:** `vite build` succeeded (**2,837** modules transformed). Verified SPA routes (`/`, `/docs`, `/login`, `/signup`, `/dashboard` redirect), zero WebSocket/console errors while logged out, CORS/CORP response headers (`access-control-allow-origin: https://frontend-ashen-chi-89.vercel.app`, `cross-origin-resource-policy: cross-origin`), fixed footer links, and form accessibility/password toggles.
+- **Frontend build & live browser QA:** `vite build` succeeded (**2,837** modules transformed). End-to-end live testing on Vercel + Render + MongoDB Atlas verified SPA routes (`/`, `/docs`, `/login`, `/signup`), register (`201`), login (`200`), logout (`304`), `/dashboard` persistence and live data (`GET /api/projects`, `/api/tickets`, `/api/activity`, `/api/notifications`), create project (`201`), create ticket (`201`), comment + real-time Socket.io toast alert, project `ACTIVITY` tab (`200`), `Ctrl+K` search (`200`), and `/settings` profile save (`200`) with zero app console errors. Fixes uncovered and shipped during QA: CORS/CORP headers, Socket.io `autoConnect: false`, trailing-slash API normalization + unified Axios client (resolving `//api/...` `404`s), `/api/tickets/my` → `/api/tickets`, and `/projects/:id` → `/project/:id` links. *(Temporary QA test records were cleaned up from MongoDB Atlas after verification.)*
 
 ## ⚠️ Known Limitations
 
