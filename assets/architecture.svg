@@ -1,0 +1,60 @@
+<svg width="1100" height="240" viewBox="0 0 1100 240" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="TrackFlow MERN Architecture Diagram">
+  <defs>
+    <linearGradient id="archBg" x1="0" y1="0" x2="1100" y2="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1120" />
+      <stop offset="100%" stop-color="#111827" />
+    </linearGradient>
+    <linearGradient id="lineGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6366F1" />
+      <stop offset="100%" stop-color="#06B6D4" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1100" height="240" rx="18" fill="url(#archBg)" stroke="#1E293B" stroke-width="1.5" />
+
+  <!-- Client Box -->
+  <rect x="44" y="42" width="264" height="156" rx="16" fill="#0F172A" stroke="#3B82F6" stroke-width="1.5" />
+  <rect x="64" y="60" width="90" height="22" rx="11" fill="#1D4ED8" fill-opacity="0.25" />
+  <text x="109" y="75" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#60A5FA">VERCEL</text>
+  <text x="64" y="108" font-family="Segoe UI, sans-serif" font-size="20" font-weight="700" fill="#F8FAFC">React + Vite UI</text>
+  <text x="64" y="132" font-family="Segoe UI, sans-serif" font-size="13" fill="#94A3B8">Tailwind CSS • Router DOM</text>
+  <text x="64" y="152" font-family="Segoe UI, sans-serif" font-size="13" fill="#94A3B8">Axios • @hello-pangea/dnd</text>
+  <text x="64" y="172" font-family="Segoe UI, sans-serif" font-size="13" fill="#94A3B8">Socket.io Client • Recharts</text>
+
+  <!-- Connector 1 -->
+  <line x1="308" y1="108" x2="418" y2="108" stroke="url(#lineGrad)" stroke-width="2.5" stroke-dasharray="6 6" />
+  <line x1="308" y1="136" x2="418" y2="136" stroke="#22D3EE" stroke-width="2" stroke-opacity="0.5" />
+  <circle r="5" cy="108" fill="#60A5FA">
+    <animate attributeName="cx" values="312;414" dur="1.8s" repeatCount="indefinite" />
+  </circle>
+  <circle r="4.5" cy="136" fill="#22D3EE">
+    <animate attributeName="cx" values="414;312" dur="2.1s" repeatCount="indefinite" />
+  </circle>
+  <text x="363" y="96" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" font-weight="600" fill="#CBD5E1">REST API</text>
+  <text x="363" y="156" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" font-weight="600" fill="#67E8F9">WebSocket</text>
+
+  <!-- Backend Box -->
+  <rect x="418" y="42" width="276" height="156" rx="16" fill="#0F172A" stroke="#8B5CF6" stroke-width="1.5" />
+  <rect x="438" y="60" width="90" height="22" rx="11" fill="#6D28D9" fill-opacity="0.28" />
+  <text x="483" y="75" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#C4B5FD">RENDER</text>
+  <text x="438" y="108" font-family="Segoe UI, sans-serif" font-size="20" font-weight="700" fill="#F8FAFC">Node + Express API</text>
+  <text x="438" y="132" font-family="Segoe UI, sans-serif" font-size="13" fill="#94A3B8">JWT + RBAC • Helmet • CORS</text>
+  <text x="438" y="152" font-family="Segoe UI, sans-serif" font-size="13" fill="#94A3B8">Socket.io Server • Rate Limit</text>
+  <text x="438" y="172" font-family="Segoe UI, sans-serif" font-size="13" fill="#94A3B8">Multer (5 MB) • Error Handler</text>
+
+  <!-- Connector 2 -->
+  <line x1="694" y1="120" x2="796" y2="120" stroke="#10B981" stroke-width="2.5" stroke-dasharray="6 6" />
+  <circle r="5" cy="120" fill="#34D399">
+    <animate attributeName="cx" values="698;792" dur="1.7s" repeatCount="indefinite" />
+  </circle>
+  <text x="745" y="106" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" font-weight="600" fill="#6EE7B7">Mongoose</text>
+
+  <!-- DB Box -->
+  <rect x="796" y="42" width="260" height="156" rx="16" fill="#0F172A" stroke="#10B981" stroke-width="1.5" />
+  <rect x="816" y="60" width="122" height="22" rx="11" fill="#047857" fill-opacity="0.28" />
+  <text x="877" y="75" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#6EE7B7">MONGODB ATLAS</text>
+  <text x="816" y="108" font-family="Segoe UI, sans-serif" font-size="20" font-weight="700" fill="#F8FAFC">Cloud Database</text>
+  <text x="816" y="132" font-family="Segoe UI, sans-serif" font-size="13" fill="#94A3B8">Users • Projects • Tickets</text>
+  <text x="816" y="152" font-family="Segoe UI, sans-serif" font-size="13" fill="#94A3B8">Comments • Activities</text>
+  <text x="816" y="172" font-family="Segoe UI, sans-serif" font-size="13" fill="#94A3B8">Notifications (db: trackflow)</text>
+</svg>

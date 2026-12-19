@@ -1,0 +1,127 @@
+<svg width="1200" height="280" viewBox="0 0 1200 280" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="TrackFlow — Real-Time MERN Issue Tracking Platform">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="280" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#09090B" />
+      <stop offset="50%" stop-color="#111827" />
+      <stop offset="100%" stop-color="#0F172A" />
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6366F1">
+        <animate attributeName="stop-color" values="#6366F1;#8B5CF6;#06B6D4;#6366F1" dur="8s" repeatCount="indefinite" />
+      </stop>
+      <stop offset="50%" stop-color="#8B5CF6">
+        <animate attributeName="stop-color" values="#8B5CF6;#06B6D4;#6366F1;#8B5CF6" dur="8s" repeatCount="indefinite" />
+      </stop>
+      <stop offset="100%" stop-color="#06B6D4">
+        <animate attributeName="stop-color" values="#06B6D4;#6366F1;#8B5CF6;#06B6D4" dur="8s" repeatCount="indefinite" />
+      </stop>
+    </linearGradient>
+    <radialGradient id="glow1" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#6366F1" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#6366F1" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glow2" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#06B6D4" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#06B6D4" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#FFFFFF" stroke-opacity="0.04" stroke-width="1" />
+    </pattern>
+    <clipPath id="cardClip">
+      <rect width="1200" height="280" rx="20" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#cardClip)">
+    <rect width="1200" height="280" fill="url(#bg)" />
+    <rect width="1200" height="280" fill="url(#grid)" />
+
+    <!-- Animated Ambient Orbs -->
+    <circle cx="240" cy="70" r="210" fill="url(#glow1)">
+      <animate attributeName="cx" values="220;310;220" dur="10s" repeatCount="indefinite" />
+      <animate attributeName="cy" values="60;110;60" dur="12s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="980" cy="210" r="220" fill="url(#glow2)">
+      <animate attributeName="cx" values="980;890;980" dur="11s" repeatCount="indefinite" />
+      <animate attributeName="cy" values="220;160;220" dur="9s" repeatCount="indefinite" />
+    </circle>
+
+    <!-- Animated Flowing Wave -->
+    <path d="M0 230 Q300 185 600 225 T1200 215 L1200 280 L0 280 Z" fill="url(#accent)" fill-opacity="0.12">
+      <animate attributeName="d"
+        values="M0 230 Q300 185 600 225 T1200 215 L1200 280 L0 280 Z;
+                M0 218 Q300 250 600 210 T1200 232 L1200 280 L0 280 Z;
+                M0 230 Q300 185 600 225 T1200 215 L1200 280 L0 280 Z"
+        dur="7s" repeatCount="indefinite" />
+    </path>
+
+    <!-- Top Shimmer Accent Line -->
+    <rect x="0" y="0" width="1200" height="4" fill="url(#accent)" />
+
+    <!-- Icon Badge -->
+    <rect x="74" y="68" width="64" height="64" rx="16" fill="#1E1B4B" stroke="url(#accent)" stroke-width="1.5" />
+    <g transform="translate(90, 84)" stroke="#A5B4FC" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M8 2l1.88 1.88M14.12 3.88L16 2" />
+      <path d="M9 7.13v-1a3.003 3.003 0 1 1 6 0v1" />
+      <path d="M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6" />
+      <path d="M12 20v-9M6.53 9C4.6 8.8 3 7.1 3 5M6 13H2M3 21c0-2.1 1.7-3.9 3.8-4M20.97 5c0 2.1-1.6 3.8-3.5 4M22 13h-4M17.2 17c2.1.1 3.8 1.9 3.8 4" transform="scale(1.12) translate(0, 1)" />
+    </g>
+
+    <!-- Title & Subtitle -->
+    <text x="160" y="106" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="48" font-weight="800" fill="#F8FAFC" letter-spacing="-1">TrackFlow</text>
+    <text x="162" y="142" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="19" font-weight="500" fill="#94A3B8">Real-Time MERN Issue Tracking &amp; Project Management Platform</text>
+
+    <!-- Live Status Pill -->
+    <rect x="162" y="168" width="232" height="34" rx="17" fill="#0F172A" stroke="#334155" stroke-width="1" />
+    <circle cx="184" cy="185" r="5" fill="#22C55E">
+      <animate attributeName="opacity" values="1;0.35;1" dur="1.8s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="184" cy="185" r="5" fill="none" stroke="#22C55E" stroke-width="1.5">
+      <animate attributeName="r" values="5;11" dur="1.8s" repeatCount="indefinite" />
+      <animate attributeName="opacity" values="0.8;0" dur="1.8s" repeatCount="indefinite" />
+    </circle>
+    <text x="200" y="190" font-family="Segoe UI, Inter, sans-serif" font-size="13" font-weight="600" fill="#CBD5E1">Deployed on Vercel + Render</text>
+
+    <!-- Mini Feature Pills -->
+    <rect x="408" y="168" width="128" height="34" rx="17" fill="#1E293B" stroke="#475569" stroke-opacity="0.6" />
+    <text x="472" y="190" text-anchor="middle" font-family="Segoe UI, Inter, sans-serif" font-size="13" font-weight="600" fill="#A5B4FC">Kanban + DnD</text>
+
+    <rect x="548" y="168" width="122" height="34" rx="17" fill="#1E293B" stroke="#475569" stroke-opacity="0.6" />
+    <text x="609" y="190" text-anchor="middle" font-family="Segoe UI, Inter, sans-serif" font-size="13" font-weight="600" fill="#67E8F9">Socket.io Live</text>
+
+    <rect x="682" y="168" width="112" height="34" rx="17" fill="#1E293B" stroke="#475569" stroke-opacity="0.6" />
+    <text x="738" y="190" text-anchor="middle" font-family="Segoe UI, Inter, sans-serif" font-size="13" font-weight="600" fill="#86EFAC">JWT + RBAC</text>
+
+    <!-- Right-side Animated Mini Kanban Preview -->
+    <g transform="translate(880, 56)">
+      <rect width="248" height="162" rx="14" fill="#0F172A" fill-opacity="0.85" stroke="#334155" stroke-width="1" />
+      <text x="16" y="26" font-family="Segoe UI, sans-serif" font-size="10" font-weight="700" fill="#64748B" letter-spacing="1.2">WORKFLOW BOARD</text>
+
+      <!-- Col 1 -->
+      <rect x="14" y="38" width="68" height="110" rx="8" fill="#1E293B" fill-opacity="0.6" />
+      <rect x="20" y="48" width="56" height="22" rx="5" fill="#334155" />
+      <rect x="20" y="76" width="56" height="22" rx="5" fill="#334155" />
+
+      <!-- Col 2 -->
+      <rect x="90" y="38" width="68" height="110" rx="8" fill="#1E293B" fill-opacity="0.6" />
+      <rect x="96" y="48" width="56" height="22" rx="5" fill="#4338CA" />
+      <rect x="96" y="76" width="56" height="22" rx="5" fill="#6366F1" fill-opacity="0.65">
+        <animate attributeName="opacity" values="0.45;0.95;0.45" dur="2.6s" repeatCount="indefinite" />
+      </rect>
+
+      <!-- Col 3 -->
+      <rect x="166" y="38" width="68" height="110" rx="8" fill="#1E293B" fill-opacity="0.6" />
+      <rect x="172" y="48" width="56" height="22" rx="5" fill="#059669" fill-opacity="0.75" />
+      <rect x="172" y="76" width="56" height="22" rx="5" fill="#10B981" fill-opacity="0.65" />
+      <rect x="172" y="104" width="56" height="22" rx="5" fill="#047857" fill-opacity="0.5" />
+
+      <!-- Sliding Card Animation -->
+      <rect y="108" width="54" height="20" rx="5" fill="url(#accent)">
+        <animate attributeName="x" values="21;97;173;173;21" dur="5.5s" repeatCount="indefinite" />
+      </rect>
+    </g>
+
+    <!-- Bottom Border -->
+    <rect x="0.5" y="0.5" width="1199" height="279" rx="19.5" stroke="#334155" stroke-opacity="0.7" />
+  </g>
+</svg>
