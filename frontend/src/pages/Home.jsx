@@ -119,7 +119,7 @@ const Home = () => {
                 icon={<MessageSquare size={16} />} 
                 text="New Comment on Task" 
                 delay={400} 
-                position="top-1/2 -right-16" 
+                position="top-14 -right-12" 
               />
               <FloatingCard 
                 icon={<Users size={16} />} 
@@ -133,7 +133,7 @@ const Home = () => {
                 <div className="flex justify-between items-center mb-10">
                   <div>
                     <h3 className="text-2xl font-bold text-white mb-1">Project Overview</h3>
-                    <p className="text-sm text-zinc-500">TrackFlow Web App App</p>
+                    <p className="text-sm text-zinc-500">TrackFlow Web App</p>
                   </div>
                   <div className="w-12 h-12 bg-primary/10 rounded-2xl flex items-center justify-center border border-primary/20 text-primary">
                     <BarChart3 size={24} />

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Bug, Github, Twitter, Linkedin } from 'lucide-react';
+import { Bug, Github } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 const Footer = () => {
@@ -22,19 +22,19 @@ const Footer = () => {
             <h4 className="text-white font-bold mb-6">Product</h4>
             <ul className="space-y-4 text-sm text-zinc-500">
               <li><a href="#features" className="hover:text-primary transition-colors">Features</a></li>
-              <li><Link to="/signup" className="hover:text-primary transition-colors">Pricing</Link></li>
-              <li><Link to="/about" className="hover:text-primary transition-colors">Documentation</Link></li>
-              <li><Link to="/changelog" className="hover:text-primary transition-colors">Changelog</Link></li>
+              <li><Link to="/signup" className="hover:text-primary transition-colors">Get Started</Link></li>
+              <li><Link to="/docs" className="hover:text-primary transition-colors">Documentation</Link></li>
+              <li><a href="https://github.com/MK-codes365/Trackflow" target="_blank" rel="noreferrer" className="hover:text-primary transition-colors">GitHub</a></li>
             </ul>
           </div>
 
           <div>
-            <h4 className="text-white font-bold mb-6">Company</h4>
+            <h4 className="text-white font-bold mb-6">Resources</h4>
             <ul className="space-y-4 text-sm text-zinc-500">
-              <li><Link to="/about" className="hover:text-primary transition-colors">About Us</Link></li>
-              <li><Link to="/contact" className="hover:text-primary transition-colors">Contact</Link></li>
-              <li><Link to="/terms" className="hover:text-primary transition-colors">Terms of Service</Link></li>
-              <li><Link to="/privacy" className="hover:text-primary transition-colors">Privacy Policy</Link></li>
+              <li><Link to="/docs" className="hover:text-primary transition-colors">Architecture</Link></li>
+              <li><Link to="/login" className="hover:text-primary transition-colors">Sign In</Link></li>
+              <li><Link to="/signup" className="hover:text-primary transition-colors">Create Account</Link></li>
+              <li><a href="https://github.com/MK-codes365/Trackflow#readme" target="_blank" rel="noreferrer" className="hover:text-primary transition-colors">README</a></li>
             </ul>
           </div>
         </div>
@@ -49,9 +49,7 @@ const Footer = () => {
             </p>
           </div>
           <div className="flex gap-6">
-            <a href="#" className="text-zinc-600 hover:text-white transition-colors"><Github size={20} /></a>
-            <a href="#" className="text-zinc-600 hover:text-white transition-colors"><Twitter size={20} /></a>
-            <a href="#" className="text-zinc-600 hover:text-white transition-colors"><Linkedin size={20} /></a>
+            <a href="https://github.com/MK-codes365/Trackflow" target="_blank" rel="noreferrer" aria-label="GitHub" className="text-zinc-600 hover:text-white transition-colors"><Github size={20} /></a>
           </div>
         </div>
       </div>

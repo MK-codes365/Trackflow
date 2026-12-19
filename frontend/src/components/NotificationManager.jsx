@@ -1,17 +1,30 @@
 import React, { useEffect } from 'react';
 import { io } from 'socket.io-client';
 import { API_BASE_URL } from '@/config/api';
+import { useAuth } from '../context/AuthContext';
 import toast, { Toaster } from 'react-hot-toast';
 import { Bell, MessageSquare, Ticket, RefreshCw } from 'lucide-react';
 
 const socket = io(API_BASE_URL, {
   transports: ['websocket'],
-  autoConnect: true,
+  autoConnect: false,
   withCredentials: true
 });
 
 const NotificationManager = () => {
+  const { user } = useAuth();
+
   useEffect(() => {
+    if (!user?._id) {
+      if (socket.connected) socket.disconnect();
+      return;
+    }
+
+    if (!socket.connected) {
+      socket.connect();
+    }
+    socket.emit('joinUserRoom', user._id);
+
     socket.on('notification', (data) => {
       console.log('Received notification:', data);
       
@@ -58,8 +71,9 @@ const NotificationManager = () => {
 
     return () => {
       socket.off('notification');
+      socket.disconnect();
     };
-  }, []);
+  }, [user?._id]);
 
   return <Toaster />;
 };
