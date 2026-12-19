@@ -342,16 +342,3 @@ During development I used the **[CodeZero (`frigga.code0`)](https://marketplace.
   `GET /api/health` (`200`), `POST /api/auth/register` (`201`), `POST /api/auth/login` (`200`), `GET /api/auth/me` (`200`), `POST /api/projects` (`201`), `POST /api/projects/:id/tickets` (`201`), invalid ObjectId `GET /api/tickets/not-a-valid-id` (`404`), and non-admin `POST /api/tickets/bulk-update` (`403`).
 - **Frontend build & live browser QA:** `vite build` succeeded (**2,837** modules transformed). End-to-end live testing on Vercel + Render + MongoDB Atlas verified SPA routes (`/`, `/docs`, `/login`, `/signup`), register (`201`), login (`200`), logout (`304`), `/dashboard` persistence and live data (`GET /api/projects`, `/api/tickets`, `/api/activity`, `/api/notifications`), create project (`201`), create ticket (`201`), comment + real-time Socket.io toast alert, project `ACTIVITY` tab (`200`), `Ctrl+K` search (`200`), and `/settings` profile save (`200`) with zero app console errors. Fixes uncovered and shipped during QA: CORS/CORP headers, Socket.io `autoConnect: false`, trailing-slash API normalization + unified Axios client (resolving `//api/...` `404`s), `/api/tickets/my` → `/api/tickets`, and `/projects/:id` → `/project/:id` links. *(Temporary QA test records were cleaned up from MongoDB Atlas after verification.)*
 
-## ⚠️ Known Limitations
-
-- **No automated test suite yet:** Backend uses Node smoke checks and live API verification rather than a Jest/Supertest suite (`npm test`).
-- **Local file uploads:** Multer stores uploads in `backend/uploads/`, which resets on ephemeral container restarts (cloud object storage such as S3 or Cloudinary is recommended for production persistence).
-- **Render free-tier cold starts:** Free Web Services sleep after inactivity, so the first request may take ~30–60 seconds to wake.
-- **Bulk actions UI vs RBAC:** `POST /api/tickets/bulk-update` and `/bulk-delete` require `admin` role on the backend; non-admin users triggering them in `ProjectDetails.jsx` receive `403`.
-- **Legacy package notices & bundle size:** `npm install` reports deprecation warnings for `xss-clean@0.1.4` and `multer@1.4.5-lts.2`, and the Vite bundle emits a single chunk > 500 kB that could benefit from code splitting.
-- **Partial `CastError` coverage:** Older controllers such as `commentController.js` (`GET /api/comments/:ticketId`) still return `500` instead of `404` for malformed ObjectIds.
-
-<div align="center">
-  <img src="./assets/divider.svg" width="100%" alt="" />
-  <p><sub>Built and deployed with MERN Stack &bull; Verified with Code0 (`frigga.code0`)</sub></p>
-</div>
