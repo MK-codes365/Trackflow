@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import axios from 'axios';
 import { io } from 'socket.io-client';
-import { API_BASE_URL } from '@/config/api';
+import API, { API_BASE_URL } from '@/config/api';
 import { useAuth } from '../context/AuthContext';
 import { 
   Bell, 
@@ -60,9 +59,7 @@ const NotificationBell = () => {
 
   const fetchNotifications = useCallback(async () => {
     try {
-      const res = await axios.get(`${API_BASE_URL}/api/notifications`, {
-        headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
-      });
+      const res = await API.get('/api/notifications');
       setNotifications(res.data);
     } catch (error) {
       console.error('Notification fetch error', error);
@@ -109,9 +106,7 @@ const NotificationBell = () => {
   const handleMarkAsRead = async (notification) => {
     if (notification.status === 'read') return;
     try {
-      await axios.put(`${API_BASE_URL}/api/notifications/${notification._id}/read`, {}, {
-        headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
-      });
+      await API.put(`/api/notifications/${notification._id}/read`, {});
       setNotifications(prev =>
         prev.map(n => n._id === notification._id ? { ...n, status: 'read' } : n)
       );
@@ -123,9 +118,7 @@ const NotificationBell = () => {
   const handleMarkAllAsRead = async () => {
     setMarkingAll(true);
     try {
-      await axios.put(`${API_BASE_URL}/api/notifications/read-all`, {}, {
-        headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
-      });
+      await API.put('/api/notifications/read-all', {});
       setNotifications(prev => prev.map(n => ({ ...n, status: 'read' })));
     } catch (error) {
       console.error('Mark all read error', error);
@@ -136,9 +129,7 @@ const NotificationBell = () => {
 
   const handleAccept = async (notification) => {
     try {
-      await axios.post(`${API_BASE_URL}/api/projects/${notification.project?._id}/accept`, {}, {
-        headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
-      });
+      await API.post(`/api/projects/${notification.project?._id}/accept`, {});
       await handleMarkAsRead(notification);
       fetchNotifications();
     } catch (error) {
@@ -148,9 +139,7 @@ const NotificationBell = () => {
 
   const handleReject = async (notification) => {
     try {
-      await axios.post(`${API_BASE_URL}/api/projects/${notification.project?._id}/reject`, {}, {
-        headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
-      });
+      await API.post(`/api/projects/${notification.project?._id}/reject`, {});
       await handleMarkAsRead(notification);
       fetchNotifications();
     } catch (error) {

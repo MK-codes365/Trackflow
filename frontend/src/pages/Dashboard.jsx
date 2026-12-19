@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import axios from 'axios';
-import { API_BASE_URL } from '@/config/api';
+import API from '@/config/api';
 import { formatDistanceToNow } from 'date-fns';
 import { 
   BarChart3, 
@@ -78,9 +77,9 @@ const Dashboard = () => {
     const fetchDashboardData = async () => {
       try {
         const [projRes, ticketRes, activityRes] = await Promise.all([
-          axios.get(`${API_BASE_URL}/api/projects`),
-          axios.get(`${API_BASE_URL}/api/tickets/my`).catch(() => ({ data: [] })),
-          axios.get(`${API_BASE_URL}/api/activity`).catch(() => ({ data: [] }))
+          API.get('/api/projects'),
+          API.get('/api/tickets').catch(() => ({ data: [] })),
+          API.get('/api/activity').catch(() => ({ data: [] }))
         ]);
 
         setRecentProjects(projRes.data.slice(0, 3));
